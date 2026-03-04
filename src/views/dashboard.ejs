@@ -1,0 +1,63 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p class="subtitle">Overview of your CRM data</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-number"><%= contactCount %></div>
+    <div class="stat-label">Contacts</div>
+    <a href="/contacts" class="stat-link">View all</a>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= companyCount %></div>
+    <div class="stat-label">Companies</div>
+    <a href="/companies" class="stat-link">View all</a>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= recentContacts.filter(c => c.status === 'lead').length %></div>
+    <div class="stat-label">Active Leads</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header">
+    <h2>Recent Contacts</h2>
+    <a href="/contacts/new" class="btn btn-primary">+ Add Contact</a>
+  </div>
+
+  <% if (recentContacts.length === 0) { %>
+    <div class="empty-state">
+      <p>No contacts yet. Add your first contact to get started.</p>
+    </div>
+  <% } else { %>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Company</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% recentContacts.forEach(contact => { %>
+          <tr>
+            <td>
+              <a href="/contacts/<%= contact.id %>">
+                <%= contact.first_name %> <%= contact.last_name %>
+              </a>
+            </td>
+            <td><%= contact.email || '-' %></td>
+            <td><%= contact.company_name || '-' %></td>
+            <td><span class="badge badge-<%= contact.status %>"><%= contact.status %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  <% } %>
+</div>
+
+<%- include('partials/footer') %>

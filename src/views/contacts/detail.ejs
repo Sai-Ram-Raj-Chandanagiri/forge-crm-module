@@ -1,0 +1,69 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1><%= contact.first_name %> <%= contact.last_name %></h1>
+  <span class="badge badge-<%= contact.status %>"><%= contact.status %></span>
+</div>
+
+<div class="detail-grid">
+  <div class="detail-card">
+    <h3>Contact Info</h3>
+    <div class="detail-row">
+      <span class="detail-label">Email</span>
+      <span class="detail-value"><%= contact.email || '-' %></span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Phone</span>
+      <span class="detail-value"><%= contact.phone || '-' %></span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Job Title</span>
+      <span class="detail-value"><%= contact.job_title || '-' %></span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Company</span>
+      <span class="detail-value"><%= contact.company_name || '-' %></span>
+    </div>
+    <div class="detail-row">
+      <span class="detail-label">Source</span>
+      <span class="detail-value"><%= contact.source || '-' %></span>
+    </div>
+    <% if (contact.notes) { %>
+      <div class="detail-row">
+        <span class="detail-label">Notes</span>
+        <span class="detail-value"><%= contact.notes %></span>
+      </div>
+    <% } %>
+    <div class="detail-row">
+      <span class="detail-label">Added</span>
+      <span class="detail-value"><%= new Date(contact.created_at).toLocaleDateString() %></span>
+    </div>
+  </div>
+
+  <div class="detail-card">
+    <h3>Activity Log</h3>
+    <% if (activities.length === 0) { %>
+      <p class="text-muted">No activities recorded yet.</p>
+    <% } else { %>
+      <div class="activity-list">
+        <% activities.forEach(a => { %>
+          <div class="activity-item">
+            <span class="activity-type"><%= a.type %></span>
+            <span class="activity-desc"><%= a.description %></span>
+            <span class="activity-time"><%= new Date(a.created_at).toLocaleString() %></span>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<div class="form-actions" style="margin-top: 1.5rem;">
+  <a href="/contacts" class="btn btn-secondary">Back to Contacts</a>
+  <form method="POST" action="/contacts/<%= contact.id %>/delete" class="inline-form"
+        onsubmit="return confirm('Delete this contact?')">
+    <button type="submit" class="btn btn-danger">Delete Contact</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

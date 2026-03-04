@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1>Contacts</h1>
+  <a href="/contacts/new" class="btn btn-primary">+ Add Contact</a>
+</div>
+
+<% if (contacts.length === 0) { %>
+  <div class="empty-state">
+    <h3>No contacts yet</h3>
+    <p>Add your first contact to get started.</p>
+  </div>
+<% } else { %>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Company</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% contacts.forEach(contact => { %>
+        <tr>
+          <td>
+            <a href="/contacts/<%= contact.id %>" class="link">
+              <%= contact.first_name %> <%= contact.last_name %>
+            </a>
+            <% if (contact.job_title) { %>
+              <br><small class="text-muted"><%= contact.job_title %></small>
+            <% } %>
+          </td>
+          <td><%= contact.email || '-' %></td>
+          <td><%= contact.phone || '-' %></td>
+          <td><%= contact.company_name || '-' %></td>
+          <td><span class="badge badge-<%= contact.status %>"><%= contact.status %></span></td>
+          <td>
+            <form method="POST" action="/contacts/<%= contact.id %>/delete" class="inline-form"
+                  onsubmit="return confirm('Delete this contact?')">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include('../partials/footer') %>

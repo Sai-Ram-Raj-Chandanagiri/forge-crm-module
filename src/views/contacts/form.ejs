@@ -1,0 +1,88 @@
+<%- include('../partials/header') %>
+
+<div class="page-header">
+  <h1><%= contact ? 'Edit' : 'New' %> Contact</h1>
+</div>
+
+<% if (typeof error !== 'undefined' && error) { %>
+  <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<form method="POST" action="/contacts" class="form-card">
+  <div class="form-row">
+    <div class="form-group">
+      <label for="first_name">First Name *</label>
+      <input type="text" id="first_name" name="first_name"
+             value="<%= contact?.first_name || '' %>" required>
+    </div>
+    <div class="form-group">
+      <label for="last_name">Last Name *</label>
+      <input type="text" id="last_name" name="last_name"
+             value="<%= contact?.last_name || '' %>" required>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email"
+             value="<%= contact?.email || '' %>">
+    </div>
+    <div class="form-group">
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" name="phone"
+             value="<%= contact?.phone || '' %>">
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="job_title">Job Title</label>
+      <input type="text" id="job_title" name="job_title"
+             value="<%= contact?.job_title || '' %>">
+    </div>
+    <div class="form-group">
+      <label for="company_id">Company</label>
+      <select id="company_id" name="company_id">
+        <option value="">-- None --</option>
+        <% companies.forEach(co => { %>
+          <option value="<%= co.id %>" <%= (contact?.company_id == co.id) ? 'selected' : '' %>>
+            <%= co.name %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <% ['lead', 'prospect', 'customer', 'churned'].forEach(s => { %>
+          <option value="<%= s %>" <%= (contact?.status === s) ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="source">Source</label>
+      <select id="source" name="source">
+        <option value="">-- Select --</option>
+        <% ['website', 'referral', 'social_media', 'event', 'cold_call', 'other'].forEach(s => { %>
+          <option value="<%= s %>" <%= (contact?.source === s) ? 'selected' : '' %>><%= s %></option>
+        <% }) %>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="notes">Notes</label>
+    <textarea id="notes" name="notes" rows="3"><%= contact?.notes || '' %></textarea>
+  </div>
+
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary">Save Contact</button>
+    <a href="/contacts" class="btn btn-secondary">Cancel</a>
+  </div>
+</form>
+
+<%- include('../partials/footer') %>
